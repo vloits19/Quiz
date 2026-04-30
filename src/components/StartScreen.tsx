@@ -16,7 +16,7 @@ export default function StartScreen({ onStart }: StartScreenProps) {
     { value: 'hard', label: 'Hard', icon: '💀' }
   ];
 
-  const counts = [5, 10, 20, 50];
+  const counts = [5, 10, 20, 40];
 
   return (
     <div className="screen-container animate-in" style={{ animationDelay: '0.1s' }}>
