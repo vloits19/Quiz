@@ -112,7 +112,7 @@ h1, h2, h3, h4 {
 }
 
 .text-gradient::after {
-  content: "DevQuest";
+  content: "IT Quiz";
   position: absolute;
   left: 0;
   top: 0;

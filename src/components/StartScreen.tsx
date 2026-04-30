@@ -56,7 +56,7 @@ export default function StartScreen({ onStart }: StartScreenProps) {
           className="btn-start"
           onClick={() => onStart(difficulty, count)}
         >
-          Mulai Petualangan
+          Mulai Quiz
         </button>
       </div>
     </div>

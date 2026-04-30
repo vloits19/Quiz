@@ -11,6 +11,7 @@ type GameState = 'start' | 'playing' | 'result';
 function App() {
   const [gameState, setGameState] = useState<GameState>('start');
   const [selectedDifficulty, setSelectedDifficulty] = useState<Difficulty>('normal');
+  const [selectedCount, setSelectedCount] = useState<number>(10);
   const [activeQuestions, setActiveQuestions] = useState<Question[]>([]);
   const [score, setScore] = useState(0);
 
@@ -36,6 +37,7 @@ function App() {
     }
     
     setSelectedDifficulty(difficulty);
+    setSelectedCount(count);
     setActiveQuestions(selected);
     setScore(0);
     setGameState('playing');
@@ -50,6 +52,10 @@ function App() {
     setGameState('start');
   };
 
+  const handleNextLevel = (nextDifficulty: Difficulty) => {
+    startGame(nextDifficulty, selectedCount);
+  };
+
   return (
     <div className="app-container">
       <ThemeToggler />
@@ -57,7 +63,7 @@ function App() {
         {gameState === 'start' && (
           <>
             <div className="app-header animate-in">
-              <h1 className="app-title text-gradient">DevQuest</h1>
+              <h1 className="app-title text-gradient">IT Quiz</h1>
               <p className="app-subtitle">Uji Pengetahuan IT Software Kamu!</p>
             </div>
             <StartScreen onStart={startGame} />
@@ -76,7 +82,9 @@ function App() {
           <ResultScreen 
             score={score} 
             total={activeQuestions.length} 
+            difficulty={selectedDifficulty}
             onRestart={restartGame} 
+            onNextLevel={handleNextLevel}
           />
         )}
       </div>
