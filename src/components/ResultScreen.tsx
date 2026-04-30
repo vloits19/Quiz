@@ -15,17 +15,29 @@ export default function ResultScreen({ score, total, difficulty, onRestart, onNe
   let messageClass: string;
   
   if (percentage >= 90) {
-    message = "Luar Biasa! Kamu ahli IT 🚀";
     messageClass = "text-gradient";
+    if (difficulty === 'very-easy') message = "Sempurna! Langkah awal yang sangat baik 🚀";
+    else if (difficulty === 'easy') message = "Hebat! Kamu menguasai materi dasar 🚀";
+    else if (difficulty === 'normal') message = "Luar Biasa! Pengetahuan IT kamu mumpuni 🚀";
+    else message = "Sempurna! Kamu pantas dijuluki Master IT 🏆";
   } else if (percentage >= 70) {
-    message = "Bagus Sekali! Pengetahuanmu solid 👏";
     messageClass = "text-main";
+    if (difficulty === 'very-easy') message = "Bagus! Kamu sudah paham dasar-dasarnya 👏";
+    else if (difficulty === 'easy') message = "Bagus Sekali! Pengetahuanmu mulai solid 👏";
+    else if (difficulty === 'normal') message = "Keren! Kamu mengerti banyak tentang software 👏";
+    else message = "Mengesankan! Soal sulit pun bisa diatasi 👏";
   } else if (percentage >= 50) {
-    message = "Lumayan! Masih bisa ditingkatkan lagi 👍";
     messageClass = "text-main";
+    if (difficulty === 'very-easy') message = "Lumayan! Pelajari lagi alat-alat komputernya 👍";
+    else if (difficulty === 'easy') message = "Cukup baik! Sedikit lagi kamu akan mahir 👍";
+    else if (difficulty === 'normal') message = "Lumayan! Masih ada ruang untuk berkembang 👍";
+    else message = "Tangguh! Kamu bertahan di mode tersulit 👍";
   } else {
-    message = "Ayo belajar lagi! Jangan menyerah 💪";
     messageClass = "text-muted";
+    if (difficulty === 'very-easy') message = "Jangan menyerah! Ayo pelajari dasarnya lagi 💪";
+    else if (difficulty === 'easy') message = "Ayo belajar lagi! Pasti bisa 💪";
+    else if (difficulty === 'normal') message = "Terus semangat! Tingkatkan belajarmu 💪";
+    else message = "Memang sulit! Jangan patah semangat 💪";
   }
 
   const getNextDifficulty = (current: Difficulty): Difficulty | null => {
